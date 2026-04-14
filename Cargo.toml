@@ -1,0 +1,19 @@
+[package]
+name = "speex-resampler-rs"
+version = "0.1.0"
+edition = "2021"
+description = "no_std Rust wrapper around the Speex fixed-point audio resampler, with a bump-arena allocator for heapless targets."
+license = "BSD-3-Clause"
+
+[lib]
+name = "speex_resampler_rs"
+
+[build-dependencies]
+cc = "1"
+
+[dev-dependencies]
+rodio = "0.19"
+minimp3 = "0.5"
+
+[[example]]
+name = "play_resampled"

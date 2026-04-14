@@ -1,0 +1,14 @@
+xiph/speexdsp @ tag SpeexDSP-1.2.1
+
+Files vendored:
+  libspeexdsp/resample.c        -> speex/resample.c
+  libspeexdsp/arch.h            -> speex/arch.h
+  libspeexdsp/os_support.h      -> speex/os_support.h   (unused: OUTSIDE_SPEEX is defined)
+  libspeexdsp/fixed_generic.h   -> speex/fixed_generic.h
+  include/speex/speex_resampler.h -> speex/speex/speex_resampler.h
+  include/speex/speexdsp_types.h  -> speex/speex/speexdsp_types.h
+
+Locally provided (not from upstream):
+  speex/speex/speexdsp_config_types.h  -- stub that maps spx_* to <stdint.h> types
+
+License: BSD-3-Clause (see upstream COPYING).

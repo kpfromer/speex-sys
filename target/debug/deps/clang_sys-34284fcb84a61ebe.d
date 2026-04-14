@@ -1,0 +1,14 @@
+/Users/kpfromer/programming/rust/speex-rust-sys/target/debug/deps/clang_sys-34284fcb84a61ebe.d: /Users/kpfromer/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clang-sys-1.8.1/src/lib.rs /Users/kpfromer/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clang-sys-1.8.1/src/support.rs /Users/kpfromer/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clang-sys-1.8.1/src/link.rs /Users/kpfromer/programming/rust/speex-rust-sys/target/debug/build/clang-sys-2c47584b0852e420/out/macros.rs /Users/kpfromer/programming/rust/speex-rust-sys/target/debug/build/clang-sys-2c47584b0852e420/out/common.rs /Users/kpfromer/programming/rust/speex-rust-sys/target/debug/build/clang-sys-2c47584b0852e420/out/dynamic.rs
+
+/Users/kpfromer/programming/rust/speex-rust-sys/target/debug/deps/libclang_sys-34284fcb84a61ebe.rlib: /Users/kpfromer/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clang-sys-1.8.1/src/lib.rs /Users/kpfromer/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clang-sys-1.8.1/src/support.rs /Users/kpfromer/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clang-sys-1.8.1/src/link.rs /Users/kpfromer/programming/rust/speex-rust-sys/target/debug/build/clang-sys-2c47584b0852e420/out/macros.rs /Users/kpfromer/programming/rust/speex-rust-sys/target/debug/build/clang-sys-2c47584b0852e420/out/common.rs /Users/kpfromer/programming/rust/speex-rust-sys/target/debug/build/clang-sys-2c47584b0852e420/out/dynamic.rs
+
+/Users/kpfromer/programming/rust/speex-rust-sys/target/debug/deps/libclang_sys-34284fcb84a61ebe.rmeta: /Users/kpfromer/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clang-sys-1.8.1/src/lib.rs /Users/kpfromer/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clang-sys-1.8.1/src/support.rs /Users/kpfromer/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clang-sys-1.8.1/src/link.rs /Users/kpfromer/programming/rust/speex-rust-sys/target/debug/build/clang-sys-2c47584b0852e420/out/macros.rs /Users/kpfromer/programming/rust/speex-rust-sys/target/debug/build/clang-sys-2c47584b0852e420/out/common.rs /Users/kpfromer/programming/rust/speex-rust-sys/target/debug/build/clang-sys-2c47584b0852e420/out/dynamic.rs
+
+/Users/kpfromer/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clang-sys-1.8.1/src/lib.rs:
+/Users/kpfromer/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clang-sys-1.8.1/src/support.rs:
+/Users/kpfromer/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clang-sys-1.8.1/src/link.rs:
+/Users/kpfromer/programming/rust/speex-rust-sys/target/debug/build/clang-sys-2c47584b0852e420/out/macros.rs:
+/Users/kpfromer/programming/rust/speex-rust-sys/target/debug/build/clang-sys-2c47584b0852e420/out/common.rs:
+/Users/kpfromer/programming/rust/speex-rust-sys/target/debug/build/clang-sys-2c47584b0852e420/out/dynamic.rs:
+
+# env-dep:OUT_DIR=/Users/kpfromer/programming/rust/speex-rust-sys/target/debug/build/clang-sys-2c47584b0852e420/out
