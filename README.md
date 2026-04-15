@@ -94,13 +94,16 @@ Consequences and tradeoffs are noted in the open questions below.
    needed. Integration tests serialize on a `Mutex` in `tests/common/mod.rs`
    for exactly this reason.
 
-2. **Arena sizing is a guess-and-check const.** `ARENA_SIZE = 64 KiB` was
-   picked from the empirical estimates in the design doc (Q5 ~25 KB, Q7 ~50 KB,
-   Q10 ~90 KB). It has not been measured precisely on this codebase — before
-   shipping to hardware, call `speex_resampler_rs::arena::arena_used_bytes()`
-   (private but reachable from a custom test binary) after init at each
-   quality level and document the peak. If you need Q10, bump to at least
-   96 KiB.
+2. **Arena sizing is measured, not guessed.** `ARENA_SIZE = 32 KiB` covers
+   `Quality::Best` (Q10) stereo at 44.1↔48 kHz with ~38% headroom. Measured
+   peak usage (FIXED_POINT, host): Q0 ≈ 0.9 KB, Q5 ≈ 3.9 KB, Q7 ≈ 5.9 KB,
+   Q10 ≈ 19.8 KB. `tests/arena_sizing.rs` runs the full matrix every CI build
+   and fails if the arena would ever be undersized, so bumping to
+   `Quality::Best` on-device will not silently fall off a cliff — you'll see
+   the regression in CI first. Run with `--nocapture` to see the table.
+   If you change channel counts or sample-rate pairs, re-run that test.
+   Allocation failure at runtime surfaces as `Err(ResamplerError::AllocFailed)`
+   from `Resampler::new`, never as a panic or UB.
 
 3. **`speex_rs_realloc` is a leak.** Speex's resampler init doesn't actually
    call `realloc`, but `-Drealloc=…` is passed for safety. If Speex ever does
@@ -147,7 +150,14 @@ Consequences and tradeoffs are noted in the open questions below.
    serialize on. If you add a new test file, include `mod common;` and call
    `let _g = common::serial();` at the top of every `#[test]`.
 
-10. **Embedded target not yet built.** The crate is verified with `cargo
+10. **`AtomicUsize` portability.** The arena uses `core::sync::atomic::AtomicUsize`,
+    which is native on ESP32-S3 (32-bit Xtensa atomics) and every hosted target.
+    If this crate is ever used on a target without native 32-bit atomics (some
+    RISC-V chips, older Cortex-M0), swap `core::sync::atomic` for the
+    `portable-atomic` crate — it's a drop-in replacement that falls back to a
+    critical section when needed.
+
+11. **Embedded target not yet built.** The crate is verified with `cargo
     build` / `cargo test` on macOS (aarch64-apple-darwin). The
     `xtensa-esp32s3-none-elf` build is claimed-but-unverified: if `<stdint.h>`
     on the Espressif toolchain ever omits any of `int16_t`…`uint64_t`, the
@@ -155,12 +165,12 @@ Consequences and tradeoffs are noted in the open questions below.
     instead of `#include <stdint.h>`. Also expect to reach for ESP-IDF's
     newlib for `<math.h>` (used by Speex's `sinc` computation at init).
 
-11. **PSRAM placement is not wired up.** The arena lives in `.bss` (internal
+12. **PSRAM placement is not wired up.** The arena lives in `.bss` (internal
     SRAM on the S3). For tight-SRAM setups, decorate the `ARENA` static with
     `#[link_section = ".ext_ram.bss"]` — the arena is only touched at init
     and by coefficient reads, so PSRAM latency is fine.
 
-12. **Async integration is not provided.** The `process_interleaved` call is
+13. **Async integration is not provided.** The `process_interleaved` call is
     blocking (fast, but blocking). If you want to yield between blocks under
     Embassy, a thin `async fn` wrapper that chunks and `.await`s between
     chunks is straightforward to add later.

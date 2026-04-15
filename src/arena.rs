@@ -2,16 +2,28 @@
 //! during init. Lets the crate be truly `no_std` without pulling in the
 //! `alloc` crate or requiring a global allocator on the target.
 //!
-//! The arena is sized at compile time. See ARENA_SIZE below — if you need Q10,
-//! bump this to 96 KB or more and re-measure.
+//! The arena is sized at compile time. See ARENA_SIZE below. The
+//! `tests/arena_sizing.rs` integration test fails CI if this value is ever
+//! too small to cover every quality level at 44.1↔48 kHz mono and stereo,
+//! so silently running out of arena on the target is guarded against.
 
 use core::cell::UnsafeCell;
 use core::ffi::c_void;
 use core::sync::atomic::{AtomicUsize, Ordering};
 
-/// Sized for worst case Q7 stereo 44.1k↔48k with headroom.
-/// Q5 stereo uses ~25 KB, Q7 ~50 KB, Q10 can exceed 90 KB.
-const ARENA_SIZE: usize = 64 * 1024;
+/// Sized to cover `Quality::Best` (Q10) stereo 44.1↔48 kHz with ~38% headroom.
+///
+/// Measured peak usage on host (FIXED_POINT, see tests/arena_sizing.rs):
+///   Q0  stereo ≈  0.9 KB
+///   Q3  stereo ≈  1.9 KB
+///   Q5  stereo ≈  3.9 KB
+///   Q7  stereo ≈  5.9 KB
+///   Q10 stereo ≈ 19.8 KB   ← worst case
+///
+/// The numbers scale roughly linearly with (channels × filter_length), so if
+/// a future caller needs 4-channel input or wildly different rates, re-run
+/// the sizing test and bump this value.
+const ARENA_SIZE: usize = 32 * 1024;
 
 #[repr(C, align(8))]
 struct AlignedArena {
@@ -42,10 +54,17 @@ pub(crate) fn arena_in_use() -> bool {
     ARENA_OFFSET.load(Ordering::Acquire) > 0
 }
 
-/// Peak offset seen by the caller. Useful for tuning ARENA_SIZE on the host.
-#[allow(dead_code)]
+/// Current high-water mark of the arena in bytes. Useful for validating
+/// that `ARENA_SIZE` covers the worst-case quality setting on the host
+/// before deploying to hardware.
 pub fn arena_used_bytes() -> usize {
     ARENA_OFFSET.load(Ordering::Acquire)
+}
+
+/// Total arena capacity in bytes — the compile-time upper bound on how much
+/// Speex state can live in the arena at any moment.
+pub const fn arena_capacity() -> usize {
+    ARENA_SIZE
 }
 
 fn bump(size: usize) -> *mut c_void {

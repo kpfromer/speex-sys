@@ -1,9 +1,0 @@
-/Users/kpfromer/programming/rust/speex-rust-sys/target/debug/deps/slice_ring_buffer-0663b8bbbb1ba406.d: /Users/kpfromer/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/slice-ring-buffer-0.3.4/src/lib.rs /Users/kpfromer/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/slice-ring-buffer-0.3.4/src/macros.rs /Users/kpfromer/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/slice-ring-buffer-0.3.4/src/mirrored/mod.rs /Users/kpfromer/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/slice-ring-buffer-0.3.4/src/mirrored/buffer.rs /Users/kpfromer/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/slice-ring-buffer-0.3.4/src/mirrored/macos.rs
-
-/Users/kpfromer/programming/rust/speex-rust-sys/target/debug/deps/libslice_ring_buffer-0663b8bbbb1ba406.rmeta: /Users/kpfromer/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/slice-ring-buffer-0.3.4/src/lib.rs /Users/kpfromer/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/slice-ring-buffer-0.3.4/src/macros.rs /Users/kpfromer/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/slice-ring-buffer-0.3.4/src/mirrored/mod.rs /Users/kpfromer/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/slice-ring-buffer-0.3.4/src/mirrored/buffer.rs /Users/kpfromer/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/slice-ring-buffer-0.3.4/src/mirrored/macos.rs
-
-/Users/kpfromer/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/slice-ring-buffer-0.3.4/src/lib.rs:
-/Users/kpfromer/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/slice-ring-buffer-0.3.4/src/macros.rs:
-/Users/kpfromer/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/slice-ring-buffer-0.3.4/src/mirrored/mod.rs:
-/Users/kpfromer/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/slice-ring-buffer-0.3.4/src/mirrored/buffer.rs:
-/Users/kpfromer/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/slice-ring-buffer-0.3.4/src/mirrored/macos.rs:
